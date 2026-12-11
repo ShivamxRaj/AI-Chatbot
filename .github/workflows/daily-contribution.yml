@@ -1,0 +1,23 @@
+name: Daily Contribution
+
+on:
+  schedule:
+    - cron: '30 14 * * *' # Rozana shaam 8:00 PM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update contribution log
+        run: |
+          echo "Daily check-in: $(date -u +'%Y-%m-%d')" >> contribution-log.txt
+          git config user.name "ShivamxRaj"
+          git config user.email "raj073032@gmail.com"
+          git add contribution-log.txt
+          git commit -m "Update contribution-log.txt" || exit 0
+          git push
